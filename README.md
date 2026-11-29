@@ -1,163 +1,54 @@
-body {
-    background-color: #f4f6f9;
-    color: #1e293b;
-    font-family: "Poppins", system-ui, -apple-system, sans-serif;
-}
+# Sistema de Gestión de Biblioteca
 
-.custom-navbar {
-    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-    padding: 0.65rem 0;
-}
+Aplicación web full-stack desarrollada con **Python (Flask)** y **MySQL** para administrar el inventario de libros y el control de préstamos de una biblioteca, con interfaz responsiva en **Bootstrap 5**, JavaScript asíncrono (`fetch`) y consulta automática de portadas mediante la API pública de **Open Library**.
 
-.brand-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background-color: #2563eb;
-    color: #ffffff;
-    font-size: 1rem;
-    transition: transform 0.2s ease;
-}
+---
 
-.navbar-brand:hover .brand-badge {
-    transform: scale(1.06);
-}
+## Características principales
 
-.navbar-nav .nav-link {
-    position: relative;
-    color: #cbd5e1;
-    font-size: 0.9rem;
-    font-weight: 500;
-    padding: 0.55rem 0.85rem;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-}
+### Gestión de Libros
+* **Listado general y búsqueda por ID:** Visualización completa del catálogo y consulta individual.
+* **Portadas automáticas:** Obtención dinámica de miniaturas por título desde Open Library sin bloquear la carga de las tablas.
+* **Registro y edición:** Formularios conectados a la API REST para agregar libros nuevos o actualizar título, autor y stock.
+* **Eliminación protegida:** Bloquea el borrado si el libro tiene préstamos activos en estado `pendiente` o historial asociado.
 
-.navbar-nav .nav-link:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.08);
-}
+### Gestión de Préstamos
+* **Registro con control de inventario:** Valida existencia y disponibilidad (`stock > 0`) antes de crear el préstamo y descuenta automáticamente `1` unidad del stock.
+* **Devolución de ejemplares:** Marca préstamos como `devuelto`, registra la fecha de devolución y repone `+1` al stock del libro.
+* **Consulta y eliminación:** Listado completo, búsqueda por ID y borrado de préstamos (reponiendo el stock si el préstamo eliminado estaba `pendiente`).
 
-/* Estilo cuando estás en esa ruta */
-.navbar-nav .nav-link.active {
-    color: #ffffff;
-    background-color: rgba(37, 99, 235, 0.22);
-    font-weight: 600;
-}
+### Panel de Inicio
+* **Resumen en tiempo real:** Indicadores de total de libros, stock disponible total, préstamos pendientes, préstamos devueltos, alertas de libros sin stock y actividad reciente.
 
-.navbar-nav .nav-link.active::after {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 2px;
-    height: 3px;
-    background-color: #3b82f6;
-    border-radius: 4px;
-}
+---
 
-/* Franja debajo del navbar */
-.location-bar {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 0.6rem 0;
-}
+## Tecnologías utilizadas
 
-.card {
-    border-radius: 12px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+* **Backend:** Python 3, Flask, `flask-mysqldb`, `python-dotenv`
+* **Base de datos:** MySQL
+* **Frontend:** HTML5 (Jinja2), CSS3 (tipografía Poppins), Bootstrap 5, Bootstrap Icons, JavaScript (ES6+ / Fetch API)
+* **API externa:** Open Library Search & Covers API
 
-.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-}
+---
 
-#resumenTotalLibros,
-#resumenStockTotal {
-    border-left: 3px solid #2563eb;
-    padding-left: 0.6rem;
-    color: #1d4ed8;
-}
+## Estructura del proyecto
 
-#resumenPrestamosPendientes {
-    border-left: 3px solid #d97706;
-    padding-left: 0.6rem;
-    color: #b45309;
-}
-
-#resumenPrestamosDevueltos {
-    border-left: 3px solid #16a34a;
-    padding-left: 0.6rem;
-    color: #15803d;
-}
-
-.table thead th {
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: #475569;
-    white-space: nowrap;
-}
-
-.table tbody tr {
-    transition: background-color 0.15s ease;
-}
-
-.table tbody tr:hover {
-    background-color: #f8fafc;
-}
-
-.btn {
-    border-radius: 8px;
-    font-weight: 500;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
-}
-
-.badge-estado {
-    padding: 0.4em 0.7em;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-}
-
-.badge-prestado {
-    background-color: #fef3c7;
-    color: #92400e;
-}
-
-.badge-devuelto {
-    background-color: #dcfce7;
-    color: #166534;
-}
-
-.badge-stock {
-    background-color: #dbeafe;
-    color: #1e40af;
-    padding: 0.35em 0.65em;
-    border-radius: 6px;
-    font-weight: 600;
-}
-
-.col-portada {
-    text-align: center;
-    vertical-align: middle;
-}
-
-.portada-libro {
-    display: inline-block;
-    width: 48px;
-    height: 68px;
-    object-fit: cover;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-    background-color: #e2e8f0;
-}# Practica_sistema-biblioteca
+```text
+biblioteca_api/
+├── app.py                  # Servidor Flask, rutas web y endpoints REST
+├── .env                    # Variables de entorno para conexión a MySQL
+├── static/
+│   ├── css/
+│   │   └── style.css       # Estilos personalizados
+│   └── js/
+│       └── main.js         # Lógica del cliente, llamadas fetch y portadas
+└── templates/
+    ├── base.html           # Plantilla base con barra de navegación y pie de página
+    ├── inicio.html         # Vista principal y tarjetas de resumen
+    ├── libros.html         # Listado general de libros
+    ├── buscar_libro.html   # Búsqueda de libro por ID
+    ├── registrar_libro.html# Formulario de registro de libro
+    ├── modificar_libro.html# Formulario de edición de libro
+    ├── prestamos.html      # Listado general de préstamos
+    ├── buscar_prestamo.html# Búsqueda de préstamo por ID
+    └── registrar_prestamo.html # Formulario de registro de préstamo
