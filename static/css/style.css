@@ -1,0 +1,215 @@
+:root {
+    --color-velvet: #6b1d3a;
+    --color-velvet-hover: #52142b;
+    --color-velvet-soft: rgba(107, 29, 58, 0.14);
+    --color-deep: #18131a;
+    --color-deep-alt: #261e29;
+    --color-cream: #f7f3eb;
+    --color-cream-card: #fffdf9;
+    --color-cream-border: #e6dfd3;
+    --text-main: #231c24;
+    --text-muted: #6e636c;
+}
+
+body {
+    background-color: var(--color-cream);
+    color: var(--text-main);
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* Navbar en tono Deep */
+.custom-navbar {
+    background: linear-gradient(90deg, var(--color-deep) 0%, var(--color-deep-alt) 100%);
+    box-shadow: 0 4px 12px rgba(24, 19, 26, 0.22);
+    padding: 0.65rem 0;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: var(--color-velvet);
+    color: var(--color-cream-card);
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover .brand-badge {
+    transform: scale(1.06);
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+    color: #d6cdd4;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-nav .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(107, 29, 58, 0.35);
+    font-weight: 600;
+}
+
+.navbar-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 3px;
+    background-color: #c2597c;
+    border-radius: 4px;
+}
+
+/* Franja debajo del navbar */
+.location-bar {
+    background-color: var(--color-cream-card);
+    border-bottom: 1px solid var(--color-cream-border);
+    padding: 0.6rem 0;
+    color: var(--text-muted);
+}
+
+/* Tarjetas en tono Cream claro */
+.card {
+    background-color: var(--color-cream-card);
+    border: 1px solid var(--color-cream-border);
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(24, 19, 26, 0.08);
+}
+
+/* Resumen inicio */
+#resumenTotalLibros,
+#resumenStockTotal {
+    border-left: 3px solid var(--color-velvet);
+    padding-left: 0.6rem;
+    color: var(--color-velvet);
+}
+
+#resumenPrestamosPendientes {
+    border-left: 3px solid #b45309;
+    padding-left: 0.6rem;
+    color: #92400e;
+}
+
+#resumenPrestamosDevueltos {
+    border-left: 3px solid #15803d;
+    padding-left: 0.6rem;
+    color: #166534;
+}
+
+/* Tablas */
+.table {
+    background-color: var(--color-cream-card);
+    border-color: var(--color-cream-border);
+}
+
+.table thead th {
+    background-color: #f0eadf;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--color-deep-alt);
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f5efe4;
+}
+
+/* Botones principales en Velvet */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: var(--color-velvet);
+    border-color: var(--color-velvet);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--color-velvet-hover);
+    border-color: var(--color-velvet-hover);
+}
+
+/* Portadas */
+.col-portada {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.portada-libro {
+    display: inline-block;
+    width: 48px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(24, 19, 26, 0.18);
+    background-color: var(--color-cream-border);
+}
+
+/* Badges */
+.badge-estado {
+    padding: 0.4em 0.7em;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-prestado {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-devuelto {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-stock {
+    background-color: var(--color-velvet-soft);
+    color: var(--color-velvet);
+    padding: 0.35em 0.65em;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Footer en tono Deep */
+.custom-footer {
+    background-color: var(--color-deep);
+    color: #d6cdd4;
+    border-top: 3px solid var(--color-velvet);
+    padding: 0.9rem 0;
+    font-size: 0.85rem;
+}
+
+.custom-footer strong {
+    color: var(--color-cream-card);
+}
